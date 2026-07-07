@@ -1,0 +1,98 @@
+/* საბაზისო სტილები */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #00009c; /* ზუსტი მუქი ლურჯი ფონი */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ჰედერის სტილი */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.main-header h1 {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.github-icon {
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* CSS Grid სტრუქტურა */
+.grid-container {
+    display: grid;
+    /* 4 სვეტი და 5 რიგი სრული სიზუსტისთვის */
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, minmax(100px, auto));
+    gap: 15px; /* დაშორება ბლოკებს შორის */
+    
+    /* არეების რუკა (Grid Areas Matrix) */
+    grid-template-areas: 
+        "lorem        culpa  officia     officia"
+        "lorem        mollit mollit      fugiat"
+        "exercitation magna  laboris     fugiat"
+        "ullamco      ullamco laboris     consectetur"
+        "pariatur     dolore dolore      excepteur";
+}
+
+/* ბლოკების უნივერსალური სტილი */
+.grid-item {
+    background-color: #ffffff;
+    color: #00009c;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 20px;
+    text-align: center;
+}
+
+/* არეების მიბმა ელემენტებზე */
+.lorem { grid-area: lorem; }
+.culpa { grid-area: culpa; }
+.officia { grid-area: officia; }
+.mollit { grid-area: mollit; }
+.exercitation { grid-area: exercitation; }
+.magna { grid-area: magna; }
+.laboris { grid-area: laboris; }
+.fugiat { grid-area: fugiat; }
+.ullamco { grid-area: ullamco; }
+.consectetur { grid-area: consectetur; }
+.pariatur { grid-area: pariatur; }
+.dolore { grid-area: dolore; }
+.excepteur { grid-area: excepteur; }
+
+/* რესპონსივი მობილურებისთვის (სურვილისამებრ) */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: none;
+    }
+    .grid-item {
+        grid-area: auto !important;
+    }
+}
